@@ -1,0 +1,36 @@
+cmake_minimum_required(VERSION 3.20)
+project(Iota)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin/$<CONFIG>)
+
+link_directories(${CMAKE_SOURCE_DIR}/bin/$<CONFIG>)
+include_directories(common)
+
+add_subdirectory(src/IotaCore)
+add_subdirectory(src/IotaCpuBackend)
+add_subdirectory(src/IotaGpuBackend)
+add_subdirectory(src/IotaPlatformRuntime)
+add_subdirectory(src/IotaGpuRuntime)
+
+add_subdirectory(src/IotaModels)
+
+add_subdirectory(src/IotaIR)
+add_subdirectory(src/IotaIrForge)
+add_subdirectory(src/IotaDecompiler)
+
+add_subdirectory(src/IotaGraph)
+add_subdirectory(src/IotaEngine)
+
+add_subdirectory(common/Leibniz)
+add_subdirectory(common/Corium)
+add_subdirectory(common/StormSTL)
+add_subdirectory(common/Stratum)
+
+
+if (MSVC)
+	add_compile_options(/MP)  # Enables multi-core compilation
+	add_compile_options(/arch:AVX2 /O2)
+endif()
