@@ -10,3 +10,11 @@
 [submodule "common/Stratum"]
 	path = common/Stratum
 	url = https://github.com/devsw-prayas/Stratum.git
+[submodule "common/HadesBenchmark"]
+	path = common/HadesBenchmark
+	url = https://github.com/devsw-prayas/Hades-Benchmark.git
+	branch = bleeding-edge
+[submodule "common/Kerbecs"]
+	path = common/Kerbecs
+	url = https://github.com/devsw-prayas/Kerbecs.git
+	branch = bleeding-edge
